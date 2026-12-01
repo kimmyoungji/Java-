@@ -421,11 +421,361 @@ class PolyArgumentTest3 {
 }
 ```
 
-
-### 7.5.1 다형성이란? 
-- 
-### 7.5.1 다형성이란? 
-
 ## 7.6 추상클래스
+
+### 7.6.1 추상클래스 란? 
+- 추상클래스는 추상메서드를 포함하는 클래스로, 자식에 상속되어 추상메서드가 오버라이딩되어야만 완성될 수 있는 클래스이다.
+
+### 7.6.2 추상메서드 란?
+- 함수의 본문이 정의가 안되어 있는, 함수 선언부만있는 메서드이다.
+
+### 7.6.3 추상클래스의 작성
+- 추상화: 클래스간의 공통점을 찾아내서 공통의 조상을 만드는 작업
+- 구체화: 상속을 통해 클래스를 구현, 확장하는 작업
+- 추상메서드가 필요한 이유는, 자손에게 오버라이딩을 강요하여 자손의 형태가 공통을 따르게하기 위함이다.
+
+```java
+abstract class Unit {
+    int x, y;
+    abstract void move(int x, int y);
+    void stop() {};
+}
+
+class Marine extends Unit {
+    void move(int x, int y) {/*...*/};
+    void stimPack() {/*...*/};
+}
+
+class Tank extends Unit {
+    void move(int x, int y) {/*...*/};
+    void changeMode() {/*...*/};
+}
+
+class Dropship extends Unit {
+    void move(int x, int y) {/*...*/};
+    void load() {/*...*/};
+    void unload() {/*...*/};
+}
+```
+
 ## 7.7 인터페이스
+
+### 7.7.1 인터페이스 란? 
+- 오직 추상 메서드와 상수만을 멤버로 가질 수 있는 클래스
+
+### 7.7.2 인터페이스의 작성
+- 모든 멤버변수는 public static final이어야 하며, 이를 생략할 수 있다.
+- 모든 메서드는 public abstract이어야 하며, 이를 생략할 수 있다. (단 static 메서드와 디폴트 메서드는 예외(JDK1.8부터))
+
+### 7.7.3 인터페이스의 상속
+- 인터페이스는 인터페이스만 상속 받을 수 있다. 다중상속이 가능하다.
+
+### 7.7.4 인터페이스의 구현
+```java
+class 클래스이름 implements 인터페이스이름 {
+    // 인터페이스에 정의된 추상메서드를 구현
+}
+```
+```java
+class FigherTest {
+    public static void main(String[] args) {
+        Fighter f = new Fighter();
+
+        if (f instanceof Unit)
+            System.out.println("f는 Unit 클래스의 자손입니다.");
+        if (f instanceof Fightable)
+            System.out.println("f는 Fightable 인터페이스를 구현했습니다.");
+        if (f instanceof Movable)
+            System.out.println("f는 Movable 인터페이스를 구현했습니다.");
+        if (f instanceof Attackable)
+            System.out.println("f는 Attackable 인터페이스를 구현했습니다.");
+        if (f instanceof Object)
+            System.out.println("f는 Object 클래스의 자손입니다.");
+
+    }
+}
+
+class Fighter extends Unit implements Fightable {
+    public void move(int x, int y) {
+    };
+
+    public void attack(Unit u) {
+    };
+}
+
+class Unit {
+    int currentHP;
+    int x;
+    int y;
+}
+
+interface Fightable extends Movable, Attackable {
+}
+
+interface Movable {
+    void move(int x, int y);
+}
+
+interface Attackable {
+    void attack(Unit u);
+}
+```
+
+### 7.7.5 인터페이스를 이용한 다중 상속
+- 인터페이스 다중 상속 할 수 있으나, 그냥 단일 상속하고 추가적으로 필요한건 멤버로 가져다 쓰렴
+- 인터페이스는 다중 상속을 위한게 아님 ㅇㅇ
+
+### 7.7.6 인터페이스를 이용한 다형성
+- 인터페이스도 타입으로 볼 수 있다. 인터페이스를 구현한 자식 클래스를 인터페이스 형 변수에 담을 수 있다.
+```java
+interface Parseable {
+    public abstract void parse(String fileName);
+}
+
+class ParserManager {
+    public static Parseable getParser(String type) {
+        if (type.equals("XML")) {
+            return new XMLParser();
+        } else {
+            return new HTMLParser();
+        }
+    }
+}
+
+class XMLParser implements Parseable {
+    public void parse(String fileName) {
+        System.out.println(fileName + " - XML parsing completed");
+    };
+}
+
+class HTMLParser implements Parseable {
+    public void parse(String fileName) {
+        System.out.println(fileName + " - HTML parsing completed");
+    };
+}
+
+class ParserTest {
+    public static void main(String[] args) {
+        Parseable parser = ParserManager.getParser("XML");
+        parser.parse("document.xml");
+        parser = ParserManager.getParser("HTML");
+        parser.parse("document2.html");
+    }
+}
+```
+
+### 7.7.7 인터페이스의 장점
+- 개발시간 단축
+- 표준화 가능
+- 서로 관계가 없는 클래스 사이의 관계 맺기
+- 독립적인 프로그래밍
+
+- 이미 한 부모클래스를 상속하고 있는 자식 클래스에 상위 클래스를 추가하고 싶을 때, 인터페이스를 구현하게 함으로써 상위 클래스의 형태를 강제할 수 있으며
+- 인터페이스를 구현하게 함으로써 형태를 강제하는 동시에 인터페이스의 구현체를 별도의 멤버로 자식 클래스에서 사용하게 함으로써 공통 메서드로 별도로 관리 할 수 있다.
+
+### 7.7.8 인터페이스의 이해
+- 인터페이스는 사용하는 쪽에서 제공하는 코드를 모르거나 더 나아가서는 독립적으로 작성될 수 있도록 한다. (독립적이란, 제공하는 쪽의 코드가 바뀌어도 사용하는 쪽에서는 뭘할 필요가 없음)
+- Thread(Runnable target)의 예시
+```
+class A {
+    void autoPlay(I i) {
+        i.play();
+    }
+}
+
+interface I {
+    public abstract void play();
+}
+
+class B implements I {
+    public void play() {
+        System.out.println("play in B class");
+    }
+}
+
+class C implements I {
+    public void play() {
+        System.out.println("play in C class");
+    }
+}
+
+class InterfaceTest {
+    public static void main(String[] args) {
+        A a = new A();
+        a.autoPlay(new B());
+        a.autoPlay(new C());
+    }
+}
+```
+
+- 예2: JDBC Driver Manager
+```java
+class InterfaceTest3 {
+    public static void main(String[] args) {
+        A a = new A();
+        a.methodA();
+    }
+}
+
+class A {
+    void methodA() {
+        I i = InstanceManager.getInstance();
+        i.methodB();
+        System.out.println(i.toString());
+    }
+}
+
+interface I {
+    public abstract void methodB();
+}
+
+class B implements I{
+    public void methodB() {
+        System.out.println("methodB in B class");
+    }
+}
+
+class InstanceManager {
+    public static I getInstance() { // 나중에 B가 아닌 다른 클래스의 인스턴스로 바뀐다면, A 클래스는 수정이 필요 없고, getInstance 반환 클래스만 바꿔주면된다.
+        return new B();
+    }
+}
+
+```
+
+### 7.7.9 디폴트 메서드와 static 메서드
+- 디폴트 메서드는 추상 메서드의 기본적인 구현을 제공하는 메서드이다.
+    - 여러 인터페이스의 디폴트 메서드간의 충돌 -> 인터페이스르 ㄹ구현한 클래스에서 디폴트 메서드를 오버라이딩해야한다.
+    - 디폴트 메서드와 조상 클래스의 메서드 간의 충돌 -> 조상 클래스의 메서드가 상속되고, 디폴트 메서드는 무시된다.
+```java
+
+class DefaultMethodTest {
+    public static void main(String[] args) {
+        Child c = new Child();
+        c.method1();
+        c.method2();
+        MyInstance.staticMethod();
+        MyInstance2.staticMethod();
+    }
+}
+
+class Child extends Parent implements MyInstance, MyInstance2 {
+    public void method1() {
+        System.out.println("method1() in Child");
+    }
+}
+
+class Parent {
+    public void method2() {
+        System.out.println("method2() in Parent");
+    }
+}
+
+interface MyInstance {
+    default void method1() {
+        System.out.println("method1() in MyInstance");
+    }
+
+    default void method2() {
+        System.out.println("method2() in MyInstance");
+    }
+
+    static void staticMethod() {
+        System.out.println("staticMethod() in MyInstance");
+    }
+}
+
+interface MyInstance2 {
+    default void method1() {
+        System.out.println("method1() in MyInstance2");
+    }
+
+    static void staticMethod() {
+        System.out.println("staticMethod() in MyInstance2");
+    }
+}
+```
+
 ## 7.8 내부클래스
+
+### 7.8.1 내부 클래스란
+- 클래스 내에 선언된 클래스
+- 내부 클래스의 장점
+  - 내부 클래스에서 외부 클래스의 멤버들을 쉽게 접근 할 수 있다.
+  - 코드의 복잡성을 줄일 수 있다(캡슐화)
+
+### 7.8.2 내부 클래스의 종류와 특징
+- 인스턴스 클래스: 클래스 멤버 위치, 클래스 멤버 처럼 다뤄짐
+- 스태틱 클래스: 스태틱 멤버 위치, 스태틱 멤버 처럼 다뤄진다
+- 지역 클래스: 외부 클래스의 메서드나 초기화 블럭 안에 선언, 선언된 영역 내부에서만 사용될 수 있다.
+- 익명 클래스: 클래스 선언과 객체 생성을 동시에 하는 이름없는 일회용 클래스
+
+### 7.8.2 내부 클래스의 선언
+```java
+class InnerTest1 {
+    class InstanceInner {
+        int iv = 100;
+        static int cv = 100;
+        final static int CONST = 100;
+    }
+
+    static class StaticInner {
+        int iv = 200;
+        static int cv = 200;
+    }
+
+    public void myMethod() {
+        class LocalInner {
+            int iv = 300;
+            static int cv = 300;
+            final static int CONST = 300;
+        }
+
+        System.out.println(LocalInner.cv);
+        System.out.println(new LocalInner().iv);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(InstanceInner.CONST);
+        System.out.println(StaticInner.cv);
+        new InnerTest1().myMethod();
+    }
+}
+```
+
+### 7.8.3 내부 클래스의 제어자와 접근성
+- 내부 클래스 중 인스턴스 클래스 내부에서는 외부 클래스의 멤버와 스태택 멤버 모두 사용가능
+- 내부 클래스 중 스태택 클래스 내부에서는 외부 클래스의 스태택 멤버만 사용가능. 멤버 사용을 원할 경우 객체 생성 후 접근 가능.
+- 내부 클래스 중 지역 클래스는 외부 클래스의 멤버와 스태택 멤버 모두 사용가능
+- 내부 클래스 중 인스턴스 클래스의 this 와 외부클래스명.this로 내/외부 클래스의 this를 구별할 수 있다. 
+- 내부 클래스 중 지역 클래스의 변수는 암묵적으로 final이 붙는다.
+
+### 7.8.4 익명 클래스
+```java
+// from
+class InnerEx7 {
+    public static void main(String[] args) {
+        Button b = new Button("start");
+        b.addActionListener(new EventHandler());
+    }
+}
+
+class EventHandler implements ActionListener {
+    public void actionPerformed(ActionEvent e) {
+        System.out.println("ActionEvent occured!");
+    }
+}
+
+// to (익명 클래스 적용)
+class InnerEx7 {
+    public static void main(String[] args) {
+        Button b = new Button("start");
+        b.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("ActionEvent occured!");
+            }
+        });
+    }
+}
+```
+
