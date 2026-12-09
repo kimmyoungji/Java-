@@ -1,8 +1,8 @@
-#9.lang패키지와 유용한 클래스
+# 9.lang패키지와 유용한 클래스
 
-## 1. java.lang 패키지
+## 9.1. java.lang 패키지
 
-### 1.1 Object 클래스
+### 9.1.1 Object 클래스
 - Object 클래스는 멤버변수는 없고, 오직 11개의 메서드만 갖고 있다.
 - 11개의 메서드
   - equals(): 두 객체의 참조변수를 비교하는 함수
@@ -92,6 +92,184 @@ class ShallowDeepCopy {
         System.out.println(c1);
         System.out.println(c2);
         System.out.println(c3);
+    }
+}
+```
+
+
+## 9.1.2 String 클래스
+
+### 9.1.2.1 변경 불가능한 클래스
+- String 클래스에는 문자열을 저장하기 위해서 문자형 배열 변수(char[]) value를 인스턴스 변수로 정의해놓고 있다.
+- 한번 생성된 String 인스턴스가 갖고 있는 문자열은 읽어 올 수만 있고, 변경할 수는 없다.
+- + 를 사용하여 문자열을 연결하는 것은 매 연산 시 마다 새로운 문자열을 가진 String 인스턴스가 생성되어 메모리공간을 차지하게 된다.
+- 문자열간의 결합이나 추출 등 문자열을 다루는 작업이 많이 필요한 경우에는 String 클래스 대신 StringBuffer클래스를 사용하는 것이 좋다.
+- String Buffer인스턴스에 저장된 문자열은 변경이 가능하다.
+
+### 9.1.2.2 문자열의 비교
+- 문자열을 만들 때는 두가지 방법이 있다.
+  - 문자열 리터럴을 지정하는 방법 -> 기존에 동일한 문자열이 있다면 해당 문자열의 주소값을 할당한다.
+  - String 클래스의 생성자를 사용해서 만드는 방법 -> 아예 새로운 문자열 객체를 생성한다.
+  - 클래스 파일에는 소스파일에 포함된 모든 리터럴의 목록이 있다. 해당 클래스 파일이 클래스 로더에 의해 메모리에 올라갈 때, 이 리터럴의 목록에 있는 리터럴들이 JVM내에 있는 '상수 저장소(constant pool)'에 저장된다. 
+```java
+class StringEx1 {
+    public static void main(String[] args) {
+        String str1 = "abc";
+        String str2 = "abc";
+        System.out.println(str1 == str2);
+        System.out.println(str1.equals(str2));
+
+        String str3 = new String("abc");
+        String str4 = new String("abc");
+        System.out.println(str3 == str4);
+        System.out.println(str3.equals(str4));
+    }
+}
+```
+
+### 9.1.2.3 빈 문자열
+- java에서는 길이가 0인 배열이 존재할 수 있다. (c언어는 불가능)
+- 그래서 String 객체의 char[] 멤버는 빈 문자형 배열로 초기화 가능.
+- char 형 변수에는 바드시 하나의 문자를 지정해야한다.
+
+### 9.1.2.4 String클래스의 생성자와 메서드
+- String(String s): String 형 인자를 받는 생성자
+- String(char[] arr): char[] 형 인자를 받는 생성자
+- String(StringBuffer buf): StringBuffer 형 인자를 받는 생성자
+- char charAt(int idx)
+- int compareTo(String str)
+- String concat(String str)
+- boolean contains(CharSequence s)
+- boolean endsWith(String suffix)
+- boolean equals(Object obj)
+- boolean equalsIgnoreCase(String str)
+- int indexOf(int ch)
+- int indexOf(int ch, int pos)
+- int indexOf(String str)
+- String intern(): 문자열을 상수풀(constant pool)에 등록한다. 이미 상수풀에 같은 내용의 문자열이 있을 경우 그 무자열의 주소값을 반환한다. 
+- int lastIndexOf(int ch)
+- int lastInfexOf(String str)
+- int length()
+- String replace(char old, char nw)
+- String replace(CharSequence old, CharSequence nw)
+- String replaceAll(String regex, String replacement)
+- String[] split(String regex)
+- String[] split(String regex, int limit)
+- boolena startsWith(String prefix)
+- String substring(int begin)
+- String subgrting(int begin, int end)
+- String toLowerCase()
+- String toString()
+- String toUpperCase()
+- String trim()
+- static String valueOf(boolean b)
+- static String valueOf(char b)
+- static String valueOf(int b)
+- static String valueOf(long b)
+- static String valueOf(float b)
+- static String valueOf(double b)
+- static String valueOf(Object b)
+
+### 9.1.2.5 join()과 StringJoiner
+```java
+class StringEx4 {
+    public static void main(String[] args) {
+        String animals = "dog,cat,bear";
+        String[] arr = animals.split(",");
+
+        System.out.println(String.join("-", arr));
+
+        StringJoiner sj = new StringJoiner("/", "[", "]");
+        for (String s : arr)
+            sj.add(s);
+
+        System.out.println(sj.toString());
+    }
+}
+```
+
+### 9.1.2.6 유니코드의 보충문자
+- 매개변수가 int ch인 것들은 보충 문자를 지원하는 것이고, char ch인 겻들은 보충 문자를 지원하지 않는 것이다.
+- 유니코드는 원래 2byte, 즉 16 비트 문자체계인데, 이걸로 모자라서 20비트로 확장하게 되었다. 그래서 하나의 문자를 char 타입으로 다루지 못하고, int타입으로 다룰 수 밖에 없다. (char는 2byte이고, int는 4byte이기 때문)
+
+### 9.1.2.7 문자 인코딩 변환
+- getByte(String charsetName)를 사용하면, 문자열의 문자 인코딩을 다른 인코딩으로 변경할 수 있다.
+```java
+
+class StringEx5 {
+    public static void main(String[] args) {
+        String str = "가";
+
+        try {
+            byte[] arr = str.getBytes("UTF-8");
+            byte[] arr2 = str.getBytes("CP949");
+
+            System.out.println(joinByteString(arr));
+            System.out.println(joinByteString(arr2));
+            System.out.println(new String(arr, "UTF-8"));
+            System.out.println(new String(arr2, "CP949"));
+
+        } catch (UnsupportedEncodingException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    static String joinByteString(byte[] bArr) {
+        StringJoiner sj = new StringJoiner(":", "[", "]");
+
+        for (byte b : bArr)
+            sj.add(String.format("%02X", b));
+        return sj.toString();
+    }
+}
+```
+
+### 9.1.2.8 String.format()
+```java
+String str = String.format("%d 더하기 %d는 %d입니다.", 3, 5, 3+5);
+System.out.println(str);
+```
+
+### 9.1.2.9 기본형 값을 String으로 변환
+- 빈 문자열을 더하는 방ㅂ버이 간단하고 편하기 대문에 성능향상이 필요한 경우에는 vlaueOf를 사용하자
+
+### 9.1.2.10 String을 기본형 값으로 변환
+- 예전에는 parseInt와 같은 메서드를 많이 썼지만, valueOf로 통일됨. valueOf 내부적으로는 parse 함수를 호출
+- 기본형과 문자열 간의 변환 정리 (프로그래밍에서 매우 중요한 변환 방법)
+```java
+// String -> 기본형
+String String.valueOf(boolean b)
+String String.valueOf(char b)
+String String.valueOf(int b)
+String String.valueOf(long b)
+String String.valueOf(float b)
+String String.valueOf(double b)
+
+// 기본형 -> String
+boolean Boolean.parseBoolean(String s)
+byte Byte.parseByte(String s)
+short Short.parseByte(String s)
+int Integer.parseByte(String s)
+long Long.parseByte(String s)
+float Float.parseByte(String s)
+double Double.parseByte(String s)
+```
+
+```java
+class StringEx6 {
+    public void main(String[] args) {
+        int iVal = 100;
+        String strVal = String.valueOf(iVal);
+
+        double dVal = 200.0;
+        String strVal2 = dVal + "";
+
+        double sum = Integer.parseInt("+" + strVal) + Double.parseDouble(strVal2);
+
+        double sum2 = Integer.valueOf(strVal) + Double.parseDouble(strVal2);
+
+        System.out.println(sum);
+        System.out.println(sum2);
     }
 }
 ```

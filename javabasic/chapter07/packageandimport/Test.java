@@ -1,73 +1,32 @@
 package javabasic.chapter07.packageandimport;
 
 import java.io.File;
+import java.util.StringJoiner;
+import java.io.UnsupportedEncodingException;
 
-class Circle implements Cloneable {
-    Point p;
-    double r;
-
-    Circle(Point p, double r) {
-        this.p = p;
-        this.r = r;
-    }
-
-    public Circle shallowCopy() {
-        Object obj = null;
-
-        try {
-            obj = super.clone();
-        } catch (CloneNotSupportedException e) {
-        }
-
-        return (Circle) obj;
-    }
-
-    public Circle deepCopy() {
-        Object obj = null;
-
-        try {
-            obj = super.clone();
-        } catch (CloneNotSupportedException e) {
-        }
-
-        Circle c = (Circle) obj;
-        c.p = new Point(this.p.x, this.p.y);
-
-        return c;
-    }
-
-    public String toString() {
-        return "[p=" + p + " r=" + r + "]";
-    }
-}
-
-class Point {
-    int x, y;
-
-    Point(int x, int y) {
-        this.x = x;
-        this.y = y;
-    }
-
-    public String toString() {
-        return "(" + x + " ," + y + ")";
-    }
-}
-
-class ShallowDeepCopy {
+class StringEx5 {
     public static void main(String[] args) {
-        Circle c1 = new Circle(new Point(1, 1), 2.0);
-        Circle c2 = c1.shallowCopy();
-        Circle c3 = c1.deepCopy();
+        String str = "가";
 
-        System.out.println(c1);
-        System.out.println(c2);
-        System.out.println(c3);
+        try {
+            byte[] arr = str.getBytes("UTF-8");
+            byte[] arr2 = str.getBytes("CP949");
 
-        c1.p.x = 9;
-        c1.p.y = 9;
-        System.out.println(c1);
-        System.out.println(c2);
-        System.out.println(c3);
+            System.out.println(joinByteString(arr));
+            System.out.println(joinByteString(arr2));
+            System.out.println(new String(arr, "UTF-8"));
+            System.out.println(new String(arr2, "CP949"));
+
+        } catch (UnsupportedEncodingException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    static String joinByteString(byte[] bArr) {
+        StringJoiner sj = new StringJoiner(":", "[", "]");
+
+        for (byte b : bArr)
+            sj.add(String.format("%02X", b));
+        return sj.toString();
     }
 }
