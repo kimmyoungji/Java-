@@ -273,3 +273,84 @@ class StringEx6 {
     }
 }
 ```
+
+## 9.1.3 StringBuffer 클래스와 StringBuilder 클래스
+- String클래스는 인스턴스를 생성할 때 지정된 문자열을 변경할 수 없지만 StringBuffer클래스는 변경이 가능하다.
+- 내부적으로 문자열 편집을 위한 버퍼를 가지고 있으며, StringBuffer인스턴스를 생성할 때 그 크기를 지정할 수 있다.
+
+### 9.1.3.1 StringBuffer의 생성자 
+- 편집할 문자열의 길이를 고려하여 버퍼의 길이를 충분히 잡아주는 것이 좋다.
+- 버퍼의 크기를 지정해주지 않으면 기본은 16개의 문자를 저장할 수 있는 크기의 버퍼를 생성한다.
+- StringBuffer의 버퍼 크기가 부족하면 내부적으로 버퍼의 길이를 증가 시킨다. (길이가 더 긴 버퍼를 생성해서 기존의 문자열을 복붙한다.)
+```java
+public StringBuffer(int length) {
+    value = new char[length]
+    shared = false;
+}
+
+public StringBuffer() {
+    this(16);
+}
+
+public StringBuffer(String str) {
+    this(str.length() + 16);
+    appned(str);
+}
+```
+
+### 9.1.3.2 StringBuffer의 변경
+- String과 달리 StringBuffer는 내용을 변경할 수 있다. append()의 반환값으로 StringBuffer의 멤버인 char[] 형 value(버퍼)의 참조값이 반환되기 때문에 append 연속 호출이 가능하다.
+```java
+StringBuffer sb = new StringBuffer("abc");
+sb.append("123").append("ZZ");
+```
+
+### 9.1.3.3 StringBuffer의 비교
+- StringBuffer클래스는 equals메서드를 오버라이딩하지 않아서 문자열의 값을 비교하지 않고 객체의 참조값을 비교한다.
+- StringBuffer클래스의 toString은 오버라이딩되어 있어서 문자열 값을 반환한다.
+- 그래서 StringBuffer에 담긴 문자열을 비교하고 싶다면, toString으로 문자열 리터럴을 반환 받아 비교해야한다.
+```java
+class StringBufferEx1 {
+    public static void main(String[] args) {
+        StringBuffer sb = new StringBuffer("abc");
+        StringBuffer sb2 = new StringBuffer("abc");
+
+        System.out.println(sb == sb2);
+        System.out.println(sb.equals(sb2));
+        System.out.println(sb.toString() == sb2.toString());
+        System.out.println(sb.toString().equals(sb2.toString()));
+    }
+}
+```
+
+### 9.1.3.4 StringBuffer클래스의 생성자와 메서드
+```java
+
+class StringBufferEx2 {
+    public static void main(String[] args) {
+        StringBuffer sb = new StringBuffer("01");
+        StringBuffer sb2 = sb.append(23);
+        sb.append('4').append(56);
+
+        StringBuffer sb3 = sb.append(78);
+        sb3.append(9.0);
+
+        System.out.println(sb);
+        System.out.println(sb2);
+        System.out.println(sb3);
+
+        System.out.println(sb.deleteCharAt(0));
+        System.out.println(sb.delete(2, 3));
+        System.out.println(sb.insert(2, 'a'));
+        System.out.println(sb.replace(0, 1, "a"));
+        System.out.println(sb.capacity());
+        System.out.println(sb.length());
+
+    }
+}
+```
+
+### String Builder란? 
+- StringBuffer는 멀티쓰레드 안전하도록 동기화 되어있는데, 이게 멀티 쓰레드 문맥에서는 성능을 떨어뜨린다.
+- String Buffer에서 동기화 기능을 제거한 클래스가 StringBuilder이다.
+
