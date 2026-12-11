@@ -350,7 +350,96 @@ class StringBufferEx2 {
 }
 ```
 
-### String Builder란? 
+### 9.1.3.5 String Builder란? 
 - StringBuffer는 멀티쓰레드 안전하도록 동기화 되어있는데, 이게 멀티 쓰레드 문맥에서는 성능을 떨어뜨린다.
 - String Buffer에서 동기화 기능을 제거한 클래스가 StringBuilder이다.
 
+
+## 9.1.4 Math 클래스
+- 기본적인 수학계산에 유용한 메서드로 구성되어 있다.
+- Math클래스의 생성자는 private이어서 다른 클래스가 Math 클래스를 생성할 수없다. 멤버 변수가 없고, 모든 메서드가 static이기 때문에 인스턴스를 생성할 필요가 없기 때문
+
+### 9.1.4.1 올림, 버림, 반올림
+```java
+import static java.lang.Math.*;
+
+class MathEx1 {
+    public static void main(String[] args) {
+        double val = 90.7552;
+        System.out.println(val);
+
+        val *= 100;
+        System.out.println(val / 100);
+        System.out.println(val / 100.0);
+        System.out.println(ceil(1.5));
+        System.out.println(floor(1.5));
+        System.out.println(round(1.5));
+        System.out.println(rint(1.5));
+        System.out.println(ceil(-1.5));
+        System.out.println(floor(-1.5));
+        System.out.println(round(-1.5));
+        System.out.println(rint(-1.5));
+    }
+}
+```
+
+### 9.1.4.2 예외를 발생시키는 메서드
+- ~Exact 형태의 메서드가 있는데, 이런 메서드는 정수 간의 연산에서 발생할 수 있는 오버 플로우를 감지하기 위한 것이다.
+```java
+import static java.lang.Math.*;
+
+class MathEx2 {
+    public static void main(String[] args) {
+        int i = Integer.MIN_VALUE;
+
+        System.out.println(i);
+        System.out.println(-i);
+        
+        // -a = ~a+1 임을 활용한 정수 연산으로 인한 오버플로우 예시
+        try {
+            System.out.println(negateExact(10));
+            System.out.println(negateExact(-10));
+            System.out.println(negateExact(i));
+        } catch (ArithmeticException e) {
+            System.out.println(negateExact((long) i));
+        }
+
+    }
+}
+```
+
+### 9.1.4.3 삼각함수와 지수, 로그
+```java
+class MathEx3 {
+    public static void main(String[] args) {
+        int x1 = 1;
+        int y1 = 1;
+        int x2 = 2;
+        int y2 = 2;
+
+        double a = sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+        double b = a * sin(PI / 4);
+        double c = a * cos(PI / 4);
+        double d = a * cos(toRadians(PI / 4));
+
+        System.out.println(a);
+        System.out.println(b);
+        System.out.println(c);
+        System.out.println(d);
+    }
+}
+```
+
+### 9.1.4.4 Strict Math 클래스
+- Math 클래스는 OS의 메서드를 호출해서 연산을 수행한다.
+- Strict Math는 OS의 메서드 대신 직접 작성한 메서드를 호출해서 연산을 수행한다. -> 이로서 성능은 좀 떨어지지만, OS 별로 연산 결과가 달라지는 문제를 해결한다.
+
+### 9.1.4.5 Math 클래스의 메서드
+- abs
+- ceil
+- floor
+- max
+- min
+- random
+- rint
+- round

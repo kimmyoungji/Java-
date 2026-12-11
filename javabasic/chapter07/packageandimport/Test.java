@@ -3,26 +3,23 @@ package javabasic.chapter07.packageandimport;
 import java.io.File;
 import java.util.StringJoiner;
 import java.io.UnsupportedEncodingException;
+import static java.lang.Math.*;
 
-class StringBufferEx2 {
+class MathEx3 {
     public static void main(String[] args) {
-        StringBuffer sb = new StringBuffer("01");
-        StringBuffer sb2 = sb.append(23);
-        sb.append('4').append(56);
+        int x1 = 1;
+        int y1 = 1;
+        int x2 = 2;
+        int y2 = 2;
 
-        StringBuffer sb3 = sb.append(78);
-        sb3.append(9.0);
+        double a = sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+        double b = a * sin(PI / 4);
+        double c = a * cos(PI / 4);
+        double d = a * cos(toRadians(PI / 4));
 
-        System.out.println(sb);
-        System.out.println(sb2);
-        System.out.println(sb3);
-
-        System.out.println(sb.deleteCharAt(0));
-        System.out.println(sb.delete(2, 3));
-        System.out.println(sb.insert(2, 'a'));
-        System.out.println(sb.replace(0, 1, "a"));
-        System.out.println(sb.capacity());
-        System.out.println(sb.length());
-
+        System.out.println(a);
+        System.out.println(b);
+        System.out.println(c);
+        System.out.println(d);
     }
 }
