@@ -445,11 +445,127 @@ class MathEx3 {
 - round
 
 ### 9.1.5 래퍼 클래스
+- 객체가 아닌 8개의 기본형이 있기 때문에 자바는 완전한 객체지향언어가 아니다. 
+- 하지만 8개의 기본형을 객체로 사용해야할 경우를 대비하여 wrapper 클래스가 있다.
+- warpper 클래스는 각 기본형 형을 객체로 표현한 것이다. wrapper 클래스는 멤버변수로 자신이 상징하는 기본형인 변수를 value를 하나씩 갖고 있다. 
+```java
+// wrapper 클래스 정의 예시
+public final class Integer extends Number implements Comparable {
+    //...
+    private int value;
+}
+```
+```java
+// wrapper 클래스 생성자
+class WrapperEx1 {
+    public static void main(String[] args) {
+        Integer i = Integer.valueOf(100);
+        Integer i2 = Integer.valueOf(100);
+
+        System.out.println(i == i2); // false
+        System.out.println(i.equals(i2)); // true (모든 Wrapper 클래스의 equals는 값을 비교하도록 오버라이딩되어 있음)
+        System.out.println(i.compareTo(i2)); // 0  Wrapper 클래스 끼리 부등호로 비교 불가
+        System.out.println(i.toString() + " " + i2.toString());
+
+        System.out.println(Integer.MAX_VALUE); // (2^32)/2-1 = 2147483647
+        System.out.println(Integer.MIN_VALUE); // -(2^32)/2 = -2147483648
+        System.out.println(Integer.SIZE); // 32(bit)
+        System.out.println(Integer.BYTES); // 4(byte)
+        System.out.println(Integer.TYPE); // int
+    }
+}
+```
 
 #### 9.1.5.1 Number 클래스
+- Object 클래스
+  - Boolean 클래스
+  - Character 클래스
+  - Number 클래스
+    - Byte 클래스
+    - Short 클래스
+    - Integer 클래스
+    - Long 클래스
+    - Float 클래스
+    - Double 클래스
+    - BigInteger 클래스: long 보다 큰 정수를 담을 수 있는 형
+    - BigDecimal 클래스: double 보다 큰 소수를 담을 수 있는 형
+```java
+public abstract class Number implements java.io.Serializable {
+    pulbic abstract int intValue();
+    pulbic abstract long longValue();
+    pulbic abstract float floatValue();
+    pulbic abstract double doubleValue();
+    public byte byteValue() {
+        return (byte)intValue();
+    }
+    public short shortValue() {
+        return (short)intValue();
+    }
+}
+```
 
 #### 9.1.5.2 문자열을 숫자로 나열하기
+- 래퍼클래스.parse(String s)는 기본형 값을 반환하고, 래퍼클래스.vlaueOf(String s)는 래퍼클래스형 값을 반환한다.
+- 오토언박싱 덕분에, parse와 valueOf의 문법적 차이가 줄어들었지만, parse가 미세하게 더 성능이 좋다. 형변환 안해도 되서
+```java
+class WrapperEx2 {
+    public static void main(String[] args) {
+        System.out.println(Integer.valueOf(100));
+        System.out.println(Integer.parseInt("100"));
+        System.out.println(Integer.valueOf(100));
+
+        System.out.println(Integer.parseInt("100", 2));
+        System.out.println(Integer.parseInt("100", 8));
+        System.out.println(Integer.parseInt("100", 16));
+        System.out.println(Integer.parseInt("FF", 16));
+
+        System.out.println(Integer.valueOf("100", 2));
+        System.out.println(Integer.valueOf("100", 8));
+        System.out.println(Integer.valueOf("100", 16));
+        System.out.println(Integer.valueOf("FF", 16));
+    }
+}
+```
 
 #### 9.1.5.3 오토박싱 & 언박싱
+- 기본형 -> 래퍼 클래스 = 오토박싱
+- 래퍼 클래스 ->  기본형 = 언박싱
+```java
+class WrapperEx3 {
+    public static void main(String[] args) {
+        int i = 10;
+
+        Integer intg = (Integer) i; // 오토박싱
+        Object obj = (Object) intg; // 자식형 -> 부모형 자동 형변환
+        Long lng = 100L; // 오토박싱
+
+        Integer i2 = intg + 10; // 래퍼클래스와 기본형 사이의 연산 가능
+        long l1 = intg + lng; // 래퍼클래스 사이의 덧셈가능
+        long l2 = intg - lng;
+        long l3 = intg * lng;
+        long l4 = intg / lng;
+        long l5 = intg % lng;
+        long l6 = intg ^ lng; // 주의! 지수연산 아님 XOR연산임
+
+        Integer intg2 = Integer.valueOf(20);
+        int i3 = (int) intg2; // 오토언박싱
+
+        System.out.println(i);
+        System.out.println(intg);
+        System.out.println(obj);
+        System.out.println(lng);
+        System.out.println(i2);
+        System.out.println(intg + " + " + lng + " = " + l1);
+        System.out.println(intg + " - " + lng + " = " + l2);
+        System.out.println(intg + " * " + lng + " = " + l3);
+        System.out.println(intg + " / " + lng + " = " + l4);
+        System.out.println(intg + " % " + lng + " = " + l5);
+        System.out.println(intg + " ^ " + lng + " = " + l6);
+        System.out.println(intg2);
+        System.out.println(i3);
+
+    }
+}
+```
 
 #### 
