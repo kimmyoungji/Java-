@@ -646,3 +646,16 @@ class ObjectsEx1 {
     }
 }
 ```
+
+### 9.2.2 java.util.Random클래스
+- Math.random() 메서드도 내부적으로는 Random클래스를 호출한다.
+
+#### 9.2.2.1 Random클래스
+- Random 클래스의 기본 생성자는 시드 값으로 현재 시간이 밀리초 단위로 들어간다.'
+```java
+public Random() {
+    this(System.currentTimeMilllis());
+}
+```
+- Random 클래스의 대표 메서드들
+
