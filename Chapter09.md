@@ -785,3 +785,61 @@ class RandomEx2 {
 }
 ```
 
+## 9.2.3 정규식(Regular Expression) - java.util.regex 패키지
+- 정규식: 텍스트 데이터 중에서 원하는 조건(패턴)과 일치하는 문자열을 찾아 내기 위해 사용하는 것으로 미리 정의된 기호와 문자를 이용해서 작성한 문자열을 말한다.
+- 정규식을 정의하고 데이터를 비교하는 과정
+```java
+// 1) Pattern 인스턴스 생성
+Pattern p = Pattern.compile("c[a-z]*");
+
+// 2) Matcher 인스턴스 생성
+Matcher m = p.matcher(data[i]);
+
+// 3) 결과 확인
+if(m.matches()) {}
+```
+- 대표 메서드: match, find, appendReplacement
+```java
+
+class RegexEx1 {
+
+    public static void main(String[] args) {
+        String[] data = { "bat", "baby", "bonus", "c", "cA", "ca", "co", "c.", "c0", "c#", "car", "combat", "count",
+                "date", "disc" };
+        String[] patterns = { ".*", "c[a-z]*", "c[a-z]", "c[a-zA-Z]", "c[a-zA-Z0-9]", "c.", "c.*", "c\\.", "c\\w",
+                "c\\d", "c.*t", "[b|c].*", ".*a.*", "[b|c].{2}" };
+        for (int x = 0; x < patterns.length; x++) {
+            Pattern p = Pattern.compile(patterns[x]);
+            System.out.print(patterns[x] + ": ");
+            for (int i = 0; i < data.length; i++) {
+                Matcher m = p.matcher(data[i]);
+                if (m.matches()) {
+                    System.out.print(data[i] + ",");
+                }
+            }
+            System.out.println();
+        }
+
+        String s2 = "HP: 010-5550-7237, HOME: 031-958-0166";
+        Pattern p2 = Pattern.compile("(0\\d{1,2})-(\\d{3,4})-(\\d{4})");
+        Matcher m2 = p2.matcher(s2);
+        while (m2.find()) {
+            System.out.println(m2.group(1));
+            System.out.println(m2.group(2));
+            System.out.println(m2.group(3));
+        }
+
+        // 5) 치환
+        String s3 = "A broken hand works, but not a broken heart.";
+        Pattern p3 = Pattern.compile("broken");
+        Matcher m3 = p3.matcher(s3);
+        StringBuffer sb = new StringBuffer();
+        while (m3.find()) {
+            m3.appendReplacement(sb, "drunken");
+        }
+        m3.appendTail(sb); // 치환된 이후의 부분을 sb에 덧붙인다.
+        System.out.println(sb);
+    }
+
+}
+```
