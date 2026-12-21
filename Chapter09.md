@@ -847,3 +847,71 @@ class RegexEx1 {
 ### 9.2.4 java.util.Scanner클래스
 - Scanner는 화면, 파일, 문자열과 같은 입력소스로부터 문자데이터를 읽어오는데 도움을 준다
 - JDK1.5 부터 추가되었다.
+- Scanner 기능의 변천사
+```java
+// JDK1.5 이전 
+BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+String input = br.readLine();
+
+// JDK1.5이후(java.util.Scanner)
+Scanner s = new Scanner(System.in);
+String input = s.nextLine();
+
+// JDK1.6 이후(java.io.console) - 이클립스에서 동작하지 않음
+Console console = System.console();
+String input = console.readLine();
+```
+- 사용예1
+```java
+public class Test {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+        String[] argArr = null;
+
+        while (true) {
+            String prompt = ">>";
+            System.out.print(prompt);
+
+            String input = s.nextLine();
+
+            input = input.trim();
+            argArr = input.split(" ");
+
+            String command = argArr[0].trim();
+
+            if ("".equals(command))
+                continue;
+
+            command = command.toLowerCase();
+
+            if (command.equals("q")) {
+                System.exit(0);
+            } else {
+                for (int i = 0; i < argArr.length; i++) {
+                    System.out.println(argArr[i]);
+                }
+            }
+        }
+    }
+}
+```
+- 사용예2
+```java
+public class ScannerEx3 {
+    public static void main(String[] args) throws Exception {
+        Scanner s = new Scanner(new File("/Users/myoungjikim/dev/standardOfJava/javabasic/chapter09/temp.txt"));
+
+        while (s.hasNextLine()) {
+            int sum = 0;
+            String line = s.nextLine();
+            Scanner s2 = new Scanner(line).useDelimiter(",");
+
+            while (s2.hasNextLine()) {
+                sum += s2.nextInt();
+            }
+
+            System.out.println(line + "/ sum:" + sum);
+        }
+    }
+}
+```
