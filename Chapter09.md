@@ -915,3 +915,35 @@ public class ScannerEx3 {
     }
 }
 ```
+
+### 9.2.5 java.util.StringTokenizer 클래스
+- 긴 문자열을 지정된 구분자를 기준으로 토큰이라는 여러 개의 문자열로 잘라내는 데 사용되는 클래스
+
+#### 9.2.5.1 StringTokenizer의 생성자와 메서드
+```java
+public class StringTokenizerEx1 {
+    public static void main(String[] args) {
+        String str1 = "100|101|102,200|201|202,300|301|302";
+        StringTokenizer st = new StringTokenizer(str1, ",");
+        while (st.hasMoreTokens()) {
+            String t1 = st.nextToken();
+            System.out.println(t1);
+            StringTokenizer st3 = new StringTokenizer(t1, "|");
+            while(st3.hasMoreTokens()) {
+                System.out.println(st3.nextToken());
+            }
+        }
+        StringTokenizer st2 = new StringTokenizer(str1, ",", true);
+        while (st2.hasMoreTokens()) {
+            System.out.println(st2.nextToken());
+        }
+    }
+}
+```
+
+- StringTokenizer 예시
+```java
+
+```
+
+
