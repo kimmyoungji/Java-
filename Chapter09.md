@@ -988,4 +988,5 @@ public class StringTokenizerEx4 {
   - 빈문자열을 토큰으로 보는가? split은 yes, StringTokenizer는 no
   - split은 테이터를 토큰으로 잘라낸 결과를 배열에 담아서 반환하기 대문에 성능이 다소 떨어진다.
 
+- 메리 크리스마스! ><
 
