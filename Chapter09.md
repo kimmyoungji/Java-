@@ -995,3 +995,159 @@ public class StringTokenizerEx4 {
 - 오늘도 힘들었다.. 공부할 힘이 없음
 - 2026 한 해도 고생했다! 오늘은 Chapter03 실수 형변환 파트 쪼금 다시 읽어봄!
 
+
+## 9.2.6 java.math.BigInteger클래스
+- BigInterger클래스는 long(10지수 19자리) 보다 더 큰 정수를 표현해야할 때 사용하는 클래스이다.
+
+### 9.2.6.1 BigInteger의 생성
+- 문자열로 숫자를 표현하여 생성자의 파라미터로 전달한다 .
+```java
+BigInteger val;
+val = new BigInteger("1234512345123451234512345");
+val = new BigInteger("FFFF", 16);
+val = new BigInteger.valueOf(1234567890L);
+```
+
+### 9.2.6.2 다른 타입으로의 변환
+- 문자열로 변환하고자 할때: toString();
+- byte로 변환하고자 할때: toByteArray();
+- 특정 형 으로 변환하고자 할때: 형이름Value();
+- 특정 형 으로 변환하는데 사이즈가 넘칠 때 에러가 발생하도록 하고 싶다면: 형이름ValueExact();
+```java
+public class BigIntegerEx1 {
+    public static void main(String[] args) {
+        BigInteger val1 = new BigInteger("1234512345123451234512345");
+        BigInteger val2 = new BigInteger("FFFF", 16);
+        BigInteger val3 = BigInteger.valueOf(1234567890L);
+        System.out.println(val1.toString());
+        System.out.println(val1.toByteArray());
+        System.out.println(val1.longValue());
+        try {
+            System.out.println(val1.intValueExact());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+```
+
+### 9.2.6.3 BigInteger의 연산
+- BigInteger 클래스에 사용할 수 있는 연산용 메서드가 정의되어 있다.
+- 비트 연산 메서드도 있다.
+- BigInteger는 사이즈가 크기 때문에 수학적 연산을 하기보다 비트연산을 하는 편이 효율적이다.
+- BigInteger는 불변 타입이므로, 반환형이 BigInteger일 경우 새로운 인스턴스가 생성되어 반환된다.
+```java
+BigInteger bi = new BigInteger("4");
+
+// 수학 연산을 사용한 짝수 판별
+if(bi.remainder(new BigInteger("2")).equals(BigInteger.ZERO)){
+    //....
+}
+// 비트 연산을 사용한 짝수 판별
+if(bi.testBit(0)){
+    //....
+}
+```
+- BigInteger 사용 예
+```java
+public class BigIntegerEx2 {
+    public static void main(String[] args) throws Exception {
+        for (int i = 1; i < 100; i++) {
+            System.out.println("!" + i + "=" + calcFactorial(i));
+            Thread.sleep(300);
+        }
+    }
+
+    private static String calcFactorial(int n) {
+        return factorial(BigInteger.valueOf(n)).toString();
+    }
+
+    private static BigInteger factorial(BigInteger n) {
+        if (n.equals(BigInteger.ZERO)) {
+            return BigInteger.ONE;
+        } else {
+            return n.multiply(factorial(n.subtract(BigInteger.ONE)));
+        }
+    }
+}
+```
+
+### 9.2.7 java.math.BigDecimal클래스
+- 정밀도 13자리인 double 보다 큰 정밀도가 필요할 때 BigDecimal 클래스를 사용한다.
+- BigDecimal 클래스는 실수는 정수 * 10^-스케일 형태로 저장한다.
+- BigDecimal 클래스 멤버로 정수저장하는 intVal 과 스케일을 저장하는 scale이 있다.
+
+#### 9.2.7.1 BigDecimal의 생성
+- 문자열로 숫자를 표현하여 BigDecimal클래스의 파라미터로 전달한다.
+- 리터럴을 파라미터로 전달할 수 있지만 글쎄 표현 가능할까? 
+- 주의 double 타입을 BigDecimal 생성자의 파라미터로 전달할 경우 오차가 발생할 수 있다.
+```java
+BigDecimal val;
+val = new BigDecimal("123.4567890");
+val = new BigDecimal(123.4567890d);
+val = BigDecimal.valueOf(123.456);
+``` 
+
+#### 9.2.7.2 다른 타입으로의 변환
+- BigInteger와 똑같음
+- 근데 toString 말고 toPlainString도 있음. 이건 부동소수점 형식의 실수로 변환되는 것을 막는다. 다 무조건 x.xxxxx 이렇게 나옴.
+
+#### 9.2.7.3 BigDecimal의 연산
+- BigDeciaml에 수학적 연산을 위한 메서드가 구현되어 있음.
+- 연산 결과에 따라 정수, 지수, 정밀도가 달라짐. 두 피연산자의 정밀도가 다를 경우 +, - 연산에서는 더 큰 정밀도를 따라간다. *, / 연산에서는 두 스케일을 *에서는 더하고, /에서는 뺀다
+
+#### 9.2.7.4 반올림 모드 - divide()와 setScale()
+- BigDecimal의 divide 메서드는 파라미터로 피연산자 뿐만아니라 "반올림모드상수(roundingMode)" 와 "몇 번째 자리에서 반올림할 것인지(scale)"를 지정할 수 있다.
+- 반올림 모드 종류: 
+  - CELING / FLOOR
+  - HALF_UP (5 이상일 때 올림)
+  - HALF_DOWN (6 이상일 때 올림)
+  - UP (양수면 올림)
+  - DOWN (음수면 올림)
+  - HALF_EVEN (짝수면 올림)
+  - UNNECESSARY (딱떨어지지 않으면 예외 발생)
+- divide의 scale VS MathContext의 scale
+  - divide의 scale은 소수 점 이하의 자리수를 의미
+  - MathContext에서 scale은 precision이 정수와 소수점 이하를 모두 포함한 자리수를 의미
+  - 예시 코드
+```java
+BigDecimal bd1 = new BigDecimal("123.456");
+BigDecimal bd2 = new BigDecimal("1.0");
+
+System.out.println(bd1.divide(bd2, 2, HALF_UP)); // 123.46
+System.out.println(bd1.divide(bd2, new MathContext(2, HALF_UP))); //1.2E+2 (정밀도가 2여서 12346중에 12 까지밖에 수용을 못하고 12 * 0.001 하여 1.2E+2가 나옴)
+```
+- setScale로 몇 번째 자리에서 반올림할 것인지 정할 수 있음
+```java
+import static java.math.RoundingMode.*;
+import java.math.BigDecimal;
+import java.math.MathContext;
+
+public class BigDecimalEx1 {
+    public static void main(String[] args) {
+        BigDecimal bd1 = new BigDecimal("123.456");
+        BigDecimal bd2 = new BigDecimal("1.0");
+
+        System.out.println("bd1:(unsacledValue/scale/precision)=(" + bd1.unscaledValue() + '/' + bd1.scale() + '/'
+                + bd1.precision() + ')');
+        System.out.println("bd2:(unsacledValue/scale/precision)=(" + bd2.unscaledValue() + '/' + bd2.scale() + '/'
+                + bd2.precision() + ')');
+
+        BigDecimal bd3 = bd1.multiply(bd2);
+        System.out.println(bd3);
+        System.out.println("bd3:(unsacledValue/scale/precision)=(" + bd3.unscaledValue() + '/' + bd3.scale() + '/'
+                + bd3.precision() + ')');
+
+        BigDecimal bd4 = bd1.divide(bd2, 2, HALF_UP);
+        System.out.println(bd4);
+        System.out.println("bd4:(unsacledValue/scale/precision)=(" + bd4.unscaledValue() + '/' + bd4.scale() + '/'
+                + bd4.precision() + ')');
+
+        BigDecimal bd5 = bd1.divide(bd2, new MathContext(2, HALF_UP));
+        System.out.println(bd5);
+        System.out.println("bd5:(unsacledValue/scale/precision)=(" + bd5.unscaledValue() + '/' + bd5.scale() + '/'
+                + bd5.precision() + ')');
+
+    }
+}
+```
